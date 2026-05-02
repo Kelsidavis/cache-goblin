@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+
+# KiCad — local/working files
+# user-specific project state
+*.kicad_prl
+# auto-backup zips
+*-backups/
+# autosaves
+_autosave-*
+# lock files
+~*.lck
+*.lck
+# footprint scan cache
+fp-info-cache
+
+# Build artifacts
+build/
+*.zip
+/cache6400-quilter.zip
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Vectorisation intermediates
+/tmp_*.pbm

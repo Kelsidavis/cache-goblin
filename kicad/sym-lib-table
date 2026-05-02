@@ -1,0 +1,4 @@
+(sym_lib_table
+  (lib (name "cache6400")(type "KiCad")(uri "${KIPRJMOD}/symbols/cache6400.kicad_sym")(options "")(descr "Cache card custom symbols"))
+  (lib (name "cache_slot")(type "KiCad")(uri "${KIPRJMOD}/symbols/cache_slot.kicad_sym")(options "")(descr "Slot connector (auto-generated)"))
+)

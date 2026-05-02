@@ -1,0 +1,161 @@
+pin,function,direction,description,source
+1,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+2,D31,bidir,Data bus,DevNote Table 4-6
+3,D30,bidir,Data bus,DevNote Table 4-6
+4,D29,bidir,Data bus,DevNote Table 4-6
+5,D28,bidir,Data bus,DevNote Table 4-6
+6,D27,bidir,Data bus,DevNote Table 4-6
+7,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+8,D26,bidir,Data bus,DevNote Table 4-6
+9,D25,bidir,Data bus,DevNote Table 4-6
+10,D24,bidir,Data bus,DevNote Table 4-6
+11,D23,bidir,Data bus,DevNote Table 4-6
+12,D22,bidir,Data bus,DevNote Table 4-6
+13,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+14,D21,bidir,Data bus,DevNote Table 4-6
+15,D20,bidir,Data bus,DevNote Table 4-6
+16,D19,bidir,Data bus,DevNote Table 4-6
+17,D18,bidir,Data bus,DevNote Table 4-6
+18,D17,bidir,Data bus,DevNote Table 4-6
+19,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+20,D16,bidir,Data bus,DevNote Table 4-6
+21,/L2_BR,output,L2 bus request (copyback only),DevNote Table 4-6
+22,/L2_BG,input,L2 bus grant (copyback only),DevNote Table 4-6
+23,TC0,input,Transfer code 0,DevNote Table 4-6
+24,TC1,input,Transfer code 1,DevNote Table 4-6
+25,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+26,/HRESET,input,Hardware reset,DevNote Table 4-6
+27,/TEA,input,Transfer error acknowledge,DevNote Table 4-6
+28,/TS,input,Transfer start,DevNote Table 4-6
+29,GND,power,Ground,DevNote Table 4-6
+30,SYS_CLK,input,System clock (50 MHz),DevNote Table 4-6
+31,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+32,A31,input,Address bus (LSB),DevNote Table 4-6
+33,A29,input,Address bus,DevNote Table 4-6
+34,A27,input,Address bus,DevNote Table 4-6
+35,A25,input,Address bus,DevNote Table 4-6
+36,A23,input,Address bus,DevNote Table 4-6
+37,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+38,A21,input,Address bus,DevNote Table 4-6
+39,A19,input,Address bus,DevNote Table 4-6
+40,A17,input,Address bus,DevNote Table 4-6
+41,A15,input,Address bus,DevNote Table 4-6
+42,A13,input,Address bus,DevNote Table 4-6
+43,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+44,A11,input,Address bus,DevNote Table 4-6
+45,A9,input,Address bus,DevNote Table 4-6
+46,A7,input,Address bus,DevNote Table 4-6
+47,A5,input,Address bus,DevNote Table 4-6
+48,A3,input,Address bus,DevNote Table 4-6
+49,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+50,A1,input,Address bus,DevNote Table 4-6
+51,/WT,input,Write-through (mode select),DevNote Table 4-6
+52,/GBL,input,Global transaction (snoopable),DevNote Table 4-6
+53,Reserved,nc,Reserved - do not use,DevNote Table 4-6
+54,/SRESET,input,Soft reset,DevNote Table 4-6
+55,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+56,TTYPE0,input,Transfer type 0,DevNote Table 4-6
+57,TTYPE1,input,Transfer type 1,DevNote Table 4-6
+58,TTYPE2,input,Transfer type 2,DevNote Table 4-6
+59,TTYPE3,input,Transfer type 3,DevNote Table 4-6
+60,TTYPE4,input,Transfer type 4,DevNote Table 4-6
+61,+3.3V,power,+3.3V data-RAM rail,DevNote Table 4-6
+62,D15,bidir,Data bus,DevNote Table 4-6
+63,D14,bidir,Data bus,DevNote Table 4-6
+64,D13,bidir,Data bus,DevNote Table 4-6
+65,D12,bidir,Data bus,DevNote Table 4-6
+66,D11,bidir,Data bus,DevNote Table 4-6
+67,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+68,D10,bidir,Data bus,DevNote Table 4-6
+69,D9,bidir,Data bus,DevNote Table 4-6
+70,D8,bidir,Data bus,DevNote Table 4-6
+71,D7,bidir,Data bus,DevNote Table 4-6
+72,D6,bidir,Data bus,DevNote Table 4-6
+73,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+74,D5,bidir,Data bus,DevNote Table 4-6
+75,D4,bidir,Data bus,DevNote Table 4-6
+76,D3,bidir,Data bus,DevNote Table 4-6
+77,D2,bidir,Data bus,DevNote Table 4-6
+78,D1,bidir,Data bus,DevNote Table 4-6
+79,+5V,power,+5V tag-RAM rail,DevNote Table 4-6
+80,D0,bidir,Data bus (MSB),DevNote Table 4-6
+81,D63,bidir,Data bus (LSB),DevNote Table 4-6
+82,D62,bidir,Data bus,DevNote Table 4-6
+83,D61,bidir,Data bus,DevNote Table 4-6
+84,GND,power,Ground,DevNote Table 4-6
+85,D60,bidir,Data bus,DevNote Table 4-6
+86,D59,bidir,Data bus,DevNote Table 4-6
+87,D58,bidir,Data bus,DevNote Table 4-6
+88,D57,bidir,Data bus,DevNote Table 4-6
+89,D56,bidir,Data bus,DevNote Table 4-6
+90,GND,power,Ground,DevNote Table 4-6
+91,D55,bidir,Data bus,DevNote Table 4-6
+92,D54,bidir,Data bus,DevNote Table 4-6
+93,D53,bidir,Data bus,DevNote Table 4-6
+94,D52,bidir,Data bus,DevNote Table 4-6
+95,D51,bidir,Data bus,DevNote Table 4-6
+96,GND,power,Ground,DevNote Table 4-6
+97,D50,bidir,Data bus,DevNote Table 4-6
+98,D49,bidir,Data bus,DevNote Table 4-6
+99,D48,bidir,Data bus,DevNote Table 4-6
+100,/L2_DIS,input,Disable cache (invalidates contents),DevNote Table 4-6
+101,/TBST,input,Transfer burst in progress,DevNote Table 4-6
+102,GND,power,Ground,DevNote Table 4-6
+103,/CI,input,Cache inhibit,DevNote Table 4-6
+104,/RSRV,input,Reservation,DevNote Table 4-6
+105,Reserved,nc,Reserved - do not use,DevNote Table 4-6
+106,/MEM_INHIBIT,output,Inhibit main memory (cache sources data),DevNote Table 4-6
+107,/AACK,input,Address acknowledge,DevNote Table 4-6
+108,GND,power,Ground,DevNote Table 4-6
+109,/TA,bidir,Transfer acknowledge,DevNote Table 4-6
+110,/ARTRY,bidir,Address retry,DevNote Table 4-6
+111,/ABB,input,Address bus busy,DevNote Table 4-6
+112,A30,input,Address bus,DevNote Table 4-6
+113,A28,input,Address bus,DevNote Table 4-6
+114,GND,power,Ground,DevNote Table 4-6
+115,A26,input,Address bus,DevNote Table 4-6
+116,A24,input,Address bus,DevNote Table 4-6
+117,A22,input,Address bus,DevNote Table 4-6
+118,A20,input,Address bus,DevNote Table 4-6
+119,A18,input,Address bus,DevNote Table 4-6
+120,GND,power,Ground,DevNote Table 4-6
+121,A16,input,Address bus,DevNote Table 4-6
+122,A14,input,Address bus,DevNote Table 4-6
+123,A12,input,Address bus,DevNote Table 4-6
+124,A10,input,Address bus,DevNote Table 4-6
+125,A8,input,Address bus,DevNote Table 4-6
+126,GND,power,Ground,DevNote Table 4-6
+127,A6,input,Address bus,DevNote Table 4-6
+128,A4,input,Address bus,DevNote Table 4-6
+129,A2,input,Address bus,DevNote Table 4-6
+130,A0,input,Address bus (MSB),DevNote Table 4-6
+131,/DBB,input,Data bus busy,DevNote Table 4-6
+132,GND,power,Ground,DevNote Table 4-6
+133,/CPU_BG,input,CPU bus grant,DevNote Table 4-6
+134,/CPU_BR,input,CPU bus request,DevNote Table 4-6
+135,L2_PRSNT,output,Presence detect (tie to power on card),DevNote Table 4-6
+136,Reserved,nc,Reserved - do not use,DevNote Table 4-6
+137,TSIZ0,input,Transfer size 0,DevNote Table 4-6
+138,GND,power,Ground,DevNote Table 4-6
+139,TSIZ1,input,Transfer size 1,DevNote Table 4-6
+140,TSIZ2,input,Transfer size 2,DevNote Table 4-6
+141,SHD,bidir,Share,DevNote Table 4-6
+142,D47,bidir,Data bus,DevNote Table 4-6
+143,D46,bidir,Data bus,DevNote Table 4-6
+144,GND,power,Ground,DevNote Table 4-6
+145,D45,bidir,Data bus,DevNote Table 4-6
+146,D44,bidir,Data bus,DevNote Table 4-6
+147,D43,bidir,Data bus,DevNote Table 4-6
+148,D42,bidir,Data bus,DevNote Table 4-6
+149,D41,bidir,Data bus,DevNote Table 4-6
+150,GND,power,Ground,DevNote Table 4-6
+151,D40,bidir,Data bus,DevNote Table 4-6
+152,D39,bidir,Data bus,DevNote Table 4-6
+153,D38,bidir,Data bus,DevNote Table 4-6
+154,D37,bidir,Data bus,DevNote Table 4-6
+155,D36,bidir,Data bus,DevNote Table 4-6
+156,GND,power,Ground,DevNote Table 4-6
+157,D35,bidir,Data bus,DevNote Table 4-6
+158,D34,bidir,Data bus,DevNote Table 4-6
+159,D33,bidir,Data bus,DevNote Table 4-6
+160,D32,bidir,Data bus,DevNote Table 4-6

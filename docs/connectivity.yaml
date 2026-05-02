@@ -1,0 +1,587 @@
+# Cache6400 connectivity — every net, every connection.
+#
+# This is the source of truth for the schematic. The KiCad .kicad_sch
+# can be regenerated from this file (see scripts/build_schematic.py).
+#
+# Conventions:
+#   - PowerPC big-endian: A0/D0 are MSBs.
+#   - Active-low nets retain the leading slash from the dev note.
+#   - CPLD pins are signal names, not pin numbers — the ATF1508AS
+#     fitter assigns physical pins post-synthesis.
+
+components:
+  J1:
+    part: CACHE_SLOT_PM6400
+    footprint: "cache6400:CACHE_SLOT_PM6400"
+    desc: 160-pin Apple cache DIMM edge
+
+  U1:
+    part: ATF1508AS-7AU100
+    footprint: "Package_QFP:TQFP-100_14x14mm_P0.5mm"
+    desc: Cache controller CPLD
+
+  U2:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 0 (D0..D7, MSB)" }
+  U3:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 1 (D8..D15)" }
+  U4:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 2 (D16..D23)" }
+  U5:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 3 (D24..D31)" }
+  U6:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 4 (D32..D39)" }
+  U7:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 5 (D40..D47)" }
+  U8:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 6 (D48..D55)" }
+  U9:  { part: IS61C1024AL-12K, footprint: "cache6400:SOJ-32_10.16x20.32mm_P1.27mm", desc: "Data SRAM byte 7 (D56..D63, LSB)" }
+
+  U10:
+    part: IS61C6416-12T
+    footprint: "Package_SO:TSOP-II-44_10.16x18.41mm_P0.8mm"
+    desc: Tag SRAM (16K of 64K x 16 used; 10 bits per entry)
+
+  J2:
+    part: Conn_2x05_Odd_Even
+    footprint: "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical"
+    desc: ATF1508AS JTAG (TDI/TDO/TMS/TCK)
+
+  C1:  { part: "10uF",  footprint: "Capacitor_SMD:C_0805_2012Metric", desc: "Bulk +5V at slot" }
+  C2: { part: "10uF",  footprint: "Capacitor_SMD:C_0805_2012Metric", desc: "Bulk +3.3V at slot" }
+  C3:  { part: "100nF", footprint: "Capacitor_SMD:C_0603_1608Metric", desc: "CPLD decoupling 1" }
+  C4:  { part: "100nF", footprint: "Capacitor_SMD:C_0603_1608Metric", desc: "CPLD decoupling 2" }
+  # ... repeat one C_DEC per IC; full list omitted for brevity, see scripts/expand_decoupling.py
+  R1:
+    part: "0R"
+    footprint: "Resistor_SMD:R_0603_1608Metric"
+    desc: "L2_PRSNT pulled to +5V to signal card-installed"
+  R2:
+    part: "0R"
+    footprint: "Resistor_SMD:R_0603_1608Metric"
+    desc: "Mode-select stuff: ground /WT for write-through"
+
+  # Diagnostic LEDs + current-limit resistors (~330 Ω → 9 mA at 5 V)
+  D1: { part: "LED_GREEN",  footprint: "LED_SMD:LED_0805_2012Metric", desc: "PWR LED  — solid on with +5V" }
+  D2: { part: "LED_GREEN",  footprint: "LED_SMD:LED_0805_2012Metric", desc: "3V3 LED  — solid on with +3.3V" }
+  D3: { part: "LED_YELLOW", footprint: "LED_SMD:LED_0805_2012Metric", desc: "HIT LED  — pulses on cache hit (CPLD)" }
+  D4: { part: "LED_RED",    footprint: "LED_SMD:LED_0805_2012Metric", desc: "ACT LED  — on during cache transaction (CPLD)" }
+  R3: { part: "330R", footprint: "Resistor_SMD:R_0603_1608Metric", desc: "D1 current limit" }
+  R4: { part: "330R", footprint: "Resistor_SMD:R_0603_1608Metric", desc: "D2 current limit" }
+  R5: { part: "330R", footprint: "Resistor_SMD:R_0603_1608Metric", desc: "D3 current limit" }
+  R6: { part: "330R", footprint: "Resistor_SMD:R_0603_1608Metric", desc: "D4 current limit" }
+
+# ---------------------------------------------------------------
+# Nets
+# ---------------------------------------------------------------
+# Each net lists every (component, pin) that connects to it.
+# Pins are referred to by *name* not number; KiCad symbol does the
+# mapping. CPLD pins are signal names (the fitter assigns physical
+# pin numbers).
+
+nets:
+
+  # ------- Power -------
+  +5V:
+    - [J1, "1"]      # +5V tag-RAM rail pins on slot
+    - [J1, "7"]
+    - [J1, "13"]
+    - [J1, "19"]
+    - [J1, "67"]
+    - [J1, "73"]
+    - [J1, "79"]
+    - [U1, "VCC"]
+    - [U2, "VCC"]
+    - [U3, "VCC"]
+    - [U4, "VCC"]
+    - [U5, "VCC"]
+    - [U6, "VCC"]
+    - [U7, "VCC"]
+    - [U8, "VCC"]
+    - [U9, "VCC"]
+    - [U10, "VCC"]
+    - [C1, "1"]
+    - [C3, "1"]
+    - [C4, "1"]
+    - [R1, "1"]
+    - [D1, "2"]       # PWR LED anode
+    - [R5, "2"]       # HIT LED anode-side resistor
+    - [R6, "2"]       # ACT LED anode-side resistor
+
+  +3.3V:
+    - [J1, "25"]      # +3.3V data-RAM rail pins on slot (unused on 5V design)
+    - [J1, "31"]
+    - [J1, "37"]
+    - [J1, "43"]
+    - [J1, "49"]
+    - [J1, "55"]
+    - [J1, "61"]
+    - [C2, "1"]
+    - [D2, "2"]       # 3V3 LED anode
+
+  GND:
+    - [J1, "29"]
+    - [J1, "84"]
+    - [J1, "90"]
+    - [J1, "96"]
+    - [J1, "102"]
+    - [J1, "108"]
+    - [J1, "114"]
+    - [J1, "120"]
+    - [J1, "126"]
+    - [J1, "132"]
+    - [J1, "138"]
+    - [J1, "144"]
+    - [J1, "150"]
+    - [J1, "156"]
+    - [U1, "GND"]
+    - [U2, "GND"]
+    - [U3, "GND"]
+    - [U4, "GND"]
+    - [U5, "GND"]
+    - [U6, "GND"]
+    - [U7, "GND"]
+    - [U8, "GND"]
+    - [U9, "GND"]
+    - [U10, "GND"]
+    - [C1, "2"]
+    - [C2, "2"]
+    - [C3, "2"]
+    - [C4, "2"]
+    - [R2, "2"]   # /WT to ground = write-through mode
+    - [R3, "1"]   # PWR LED cathode-side
+    - [R4, "1"]   # 3V3 LED cathode-side
+
+  # ------- Address bus from slot to data SRAMs -------
+  # Index bits A13..A26 go straight to SRAM A2..A15 (skip CPLD).
+  # Beat bits A27..A28 NOT routed here — CPLD generates SRAM A0..A1.
+  # Tag bits A0..A12 go only to CPLD.
+  #
+  # Slot pin → SRAM A pin mapping (every data SRAM gets the same A bus):
+
+  CACHE_INDEX_A0:    # SRAM A2  ← slot A26
+    - [J1, "115"]
+    - [U1, "INDEX_A0"]
+    - [U2, "A2"]
+    - [U3, "A2"]
+    - [U4, "A2"]
+    - [U5, "A2"]
+    - [U6, "A2"]
+    - [U7, "A2"]
+    - [U8, "A2"]
+    - [U9, "A2"]
+  CACHE_INDEX_A1:    # SRAM A3 ← slot A25
+    - [J1, "35"]
+    - [U1, "INDEX_A1"]
+    - [U2, "A3"]
+    - [U3, "A3"]
+    - [U4, "A3"]
+    - [U5, "A3"]
+    - [U6, "A3"]
+    - [U7, "A3"]
+    - [U8, "A3"]
+    - [U9, "A3"]
+  CACHE_INDEX_A2:    # SRAM A4 ← slot A24
+    - [J1, "116"]
+    - [U1, "INDEX_A2"]
+    - [U2, "A4"]
+    - [U3, "A4"]
+    - [U4, "A4"]
+    - [U5, "A4"]
+    - [U6, "A4"]
+    - [U7, "A4"]
+    - [U8, "A4"]
+    - [U9, "A4"]
+  CACHE_INDEX_A3:    # ← slot A23
+    - [J1, "36"]
+    - [U1, "INDEX_A3"]
+    - [U2, "A5"]
+    - [U3, "A5"]
+    - [U4, "A5"]
+    - [U5, "A5"]
+    - [U6, "A5"]
+    - [U7, "A5"]
+    - [U8, "A5"]
+    - [U9, "A5"]
+  CACHE_INDEX_A4:    # ← slot A22
+    - [J1, "117"]
+    - [U1, "INDEX_A4"]
+    - [U2, "A6"]
+    - [U3, "A6"]
+    - [U4, "A6"]
+    - [U5, "A6"]
+    - [U6, "A6"]
+    - [U7, "A6"]
+    - [U8, "A6"]
+    - [U9, "A6"]
+  CACHE_INDEX_A5:    # ← slot A21
+    - [J1, "38"]
+    - [U1, "INDEX_A5"]
+    - [U2, "A7"]
+    - [U3, "A7"]
+    - [U4, "A7"]
+    - [U5, "A7"]
+    - [U6, "A7"]
+    - [U7, "A7"]
+    - [U8, "A7"]
+    - [U9, "A7"]
+  CACHE_INDEX_A6:    # ← slot A20
+    - [J1, "118"]
+    - [U1, "INDEX_A6"]
+    - [U2, "A8"]
+    - [U3, "A8"]
+    - [U4, "A8"]
+    - [U5, "A8"]
+    - [U6, "A8"]
+    - [U7, "A8"]
+    - [U8, "A8"]
+    - [U9, "A8"]
+  CACHE_INDEX_A7:    # ← slot A19
+    - [J1, "39"]
+    - [U1, "INDEX_A7"]
+    - [U2, "A9"]
+    - [U3, "A9"]
+    - [U4, "A9"]
+    - [U5, "A9"]
+    - [U6, "A9"]
+    - [U7, "A9"]
+    - [U8, "A9"]
+    - [U9, "A9"]
+  CACHE_INDEX_A8:    # ← slot A18
+    - [J1, "119"]
+    - [U1, "INDEX_A8"]
+    - [U2, "A10"]
+    - [U3, "A10"]
+    - [U4, "A10"]
+    - [U5, "A10"]
+    - [U6, "A10"]
+    - [U7, "A10"]
+    - [U8, "A10"]
+    - [U9, "A10"]
+  CACHE_INDEX_A9:    # ← slot A17
+    - [J1, "40"]
+    - [U1, "INDEX_A9"]
+    - [U2, "A11"]
+    - [U3, "A11"]
+    - [U4, "A11"]
+    - [U5, "A11"]
+    - [U6, "A11"]
+    - [U7, "A11"]
+    - [U8, "A11"]
+    - [U9, "A11"]
+  CACHE_INDEX_A10:   # ← slot A16
+    - [J1, "121"]
+    - [U1, "INDEX_A10"]
+    - [U2, "A12"]
+    - [U3, "A12"]
+    - [U4, "A12"]
+    - [U5, "A12"]
+    - [U6, "A12"]
+    - [U7, "A12"]
+    - [U8, "A12"]
+    - [U9, "A12"]
+  CACHE_INDEX_A11:   # ← slot A15
+    - [J1, "41"]
+    - [U1, "INDEX_A11"]
+    - [U2, "A13"]
+    - [U3, "A13"]
+    - [U4, "A13"]
+    - [U5, "A13"]
+    - [U6, "A13"]
+    - [U7, "A13"]
+    - [U8, "A13"]
+    - [U9, "A13"]
+  CACHE_INDEX_A12:   # ← slot A14
+    - [J1, "122"]
+    - [U1, "INDEX_A12"]
+    - [U2, "A14"]
+    - [U3, "A14"]
+    - [U4, "A14"]
+    - [U5, "A14"]
+    - [U6, "A14"]
+    - [U7, "A14"]
+    - [U8, "A14"]
+    - [U9, "A14"]
+  CACHE_INDEX_A13:   # ← slot A13
+    - [J1, "42"]
+    - [U1, "INDEX_A13"]
+    - [U2, "A15"]
+    - [U3, "A15"]
+    - [U4, "A15"]
+    - [U5, "A15"]
+    - [U6, "A15"]
+    - [U7, "A15"]
+    - [U8, "A15"]
+    - [U9, "A15"]
+
+  # SRAM A0/A1 driven by CPLD as burst counter. SRAM A16 tied low.
+  SRAM_BURST_A0:
+    - [U1, "BURST_A0"]
+    - [U2, "A0"]
+    - [U3, "A0"]
+    - [U4, "A0"]
+    - [U5, "A0"]
+    - [U6, "A0"]
+    - [U7, "A0"]
+    - [U8, "A0"]
+    - [U9, "A0"]
+  SRAM_BURST_A1:
+    - [U1, "BURST_A1"]
+    - [U2, "A1"]
+    - [U3, "A1"]
+    - [U4, "A1"]
+    - [U5, "A1"]
+    - [U6, "A1"]
+    - [U7, "A1"]
+    - [U8, "A1"]
+    - [U9, "A1"]
+
+  SRAM_A16_TIE:    # tie A16 low to use only lower 64K
+    - [U2, "A16"]
+    - [U3, "A16"]
+    - [U4, "A16"]
+    - [U5, "A16"]
+    - [U6, "A16"]
+    - [U7, "A16"]
+    - [U8, "A16"]
+    - [U9, "A16"]
+    - [GND]   # synthesized as a connection to GND
+
+  TAG_A14_A15_TIE: # tag SRAM upper addr unused — tied to GND
+    - [U10, "A14"]
+    - [U10, "A15"]
+    - [GND]
+
+  # ------- Tag SRAM index, driven by CPLD -------
+  # During normal operation: CPLD passes the slot's CACHE_INDEX through.
+  # During reset: CPLD sweeps an internal counter to clear valid bits.
+  TAG_INDEX_A0:  [[U1, "TAG_INDEX_A0"],  [U10, "A0"]]
+  TAG_INDEX_A1:  [[U1, "TAG_INDEX_A1"],  [U10, "A1"]]
+  TAG_INDEX_A2:  [[U1, "TAG_INDEX_A2"],  [U10, "A2"]]
+  TAG_INDEX_A3:  [[U1, "TAG_INDEX_A3"],  [U10, "A3"]]
+  TAG_INDEX_A4:  [[U1, "TAG_INDEX_A4"],  [U10, "A4"]]
+  TAG_INDEX_A5:  [[U1, "TAG_INDEX_A5"],  [U10, "A5"]]
+  TAG_INDEX_A6:  [[U1, "TAG_INDEX_A6"],  [U10, "A6"]]
+  TAG_INDEX_A7:  [[U1, "TAG_INDEX_A7"],  [U10, "A7"]]
+  TAG_INDEX_A8:  [[U1, "TAG_INDEX_A8"],  [U10, "A8"]]
+  TAG_INDEX_A9:  [[U1, "TAG_INDEX_A9"],  [U10, "A9"]]
+  TAG_INDEX_A10: [[U1, "TAG_INDEX_A10"], [U10, "A10"]]
+  TAG_INDEX_A11: [[U1, "TAG_INDEX_A11"], [U10, "A11"]]
+  TAG_INDEX_A12: [[U1, "TAG_INDEX_A12"], [U10, "A12"]]
+  TAG_INDEX_A13: [[U1, "TAG_INDEX_A13"], [U10, "A13"]]
+
+  # ------- Tag bits A0..A12 (CPU address) → CPLD only -------
+  TAG_A0:  [[J1, "130"], [U1, "TAG_A0"]]   # slot A0 (MSB)
+  TAG_A1:  [[J1, "50"],  [U1, "TAG_A1"]]
+  TAG_A2:  [[J1, "129"], [U1, "TAG_A2"]]
+  TAG_A3:  [[J1, "48"],  [U1, "TAG_A3"]]
+  TAG_A4:  [[J1, "128"], [U1, "TAG_A4"]]
+  TAG_A5:  [[J1, "47"],  [U1, "TAG_A5"]]
+  TAG_A6:  [[J1, "127"], [U1, "TAG_A6"]]
+  TAG_A7:  [[J1, "46"],  [U1, "TAG_A7"]]
+  TAG_A8:  [[J1, "125"], [U1, "TAG_A8"]]
+  TAG_A9:  [[J1, "45"],  [U1, "TAG_A9"]]
+  TAG_A10: [[J1, "124"], [U1, "TAG_A10"]]
+  TAG_A11: [[J1, "44"],  [U1, "TAG_A11"]]
+  TAG_A12: [[J1, "123"], [U1, "TAG_A12"]]
+
+  # ------- Beat bits A27..A28 → CPLD (for burst start) -------
+  CPU_A27: [[J1, "34"], [U1, "CPU_A27"]]   # actually slot A27
+  CPU_A28: [[J1, "113"], [U1, "CPU_A28"]]
+
+  # ------- Sub-word bits A29..A31 — slot pins NC at CPLD -------
+  # CPLD only handles burst transactions (32-byte aligned), so
+  # subword bits aren't needed. Slot pins terminated NC on the card.
+  CPU_A29: [[J1, "33"]]
+  CPU_A30: [[J1, "112"]]
+  CPU_A31: [[J1, "32"]]
+
+  # ------- Tag SRAM data bus (16 bits, 14 used: 13-bit tag + 1 valid) -------
+  TAG_DQ0:  [[U10, "DQ0"],  [U1, "TAG_DQ0"]]
+  TAG_DQ1:  [[U10, "DQ1"],  [U1, "TAG_DQ1"]]
+  TAG_DQ2:  [[U10, "DQ2"],  [U1, "TAG_DQ2"]]
+  TAG_DQ3:  [[U10, "DQ3"],  [U1, "TAG_DQ3"]]
+  TAG_DQ4:  [[U10, "DQ4"],  [U1, "TAG_DQ4"]]
+  TAG_DQ5:  [[U10, "DQ5"],  [U1, "TAG_DQ5"]]
+  TAG_DQ6:  [[U10, "DQ6"],  [U1, "TAG_DQ6"]]
+  TAG_DQ7:  [[U10, "DQ7"],  [U1, "TAG_DQ7"]]
+  TAG_DQ8:  [[U10, "DQ8"],  [U1, "TAG_DQ8"]]
+  TAG_DQ9:  [[U10, "DQ9"],  [U1, "TAG_DQ9"]]
+  TAG_DQ10: [[U10, "DQ10"], [U1, "TAG_DQ10"]]
+  TAG_DQ11: [[U10, "DQ11"], [U1, "TAG_DQ11"]]
+  TAG_DQ12: [[U10, "DQ12"], [U1, "TAG_DQ12"]]
+  TAG_DQ13: [[U10, "DQ13"], [U1, "TAG_DQ13"]]
+  TAG_DQ14_NC: [[U10, "DQ14"]]
+  TAG_DQ15_NC: [[U10, "DQ15"]]
+
+  # ------- Tag SRAM control -------
+  TAG_OE:  [[U10, "/OE"],  [U1, "/TAG_OE"]]
+  TAG_WE:  [[U10, "/WE"],  [U1, "/TAG_WE"]]
+  TAG_CE:  [[U10, "/CE"],  [U1, "/TAG_CE"]]
+  TAG_UB:  [[U10, "/UB"],  [GND]]    # always select upper byte
+  TAG_LB:  [[U10, "/LB"],  [GND]]    # always select lower byte
+
+  # ------- Data SRAM control (one set, all 8 chips share) -------
+  DATA_OE:
+    - [U1, "/DATA_OE"]
+    - [U2, "/OE"]
+    - [U3, "/OE"]
+    - [U4, "/OE"]
+    - [U5, "/OE"]
+    - [U6, "/OE"]
+    - [U7, "/OE"]
+    - [U8, "/OE"]
+    - [U9, "/OE"]
+  DATA_WE:
+    - [U1, "/DATA_WE"]
+    - [U2, "/WE"]
+    - [U3, "/WE"]
+    - [U4, "/WE"]
+    - [U5, "/WE"]
+    - [U6, "/WE"]
+    - [U7, "/WE"]
+    - [U8, "/WE"]
+    - [U9, "/WE"]
+  DATA_CE:
+    - [U1, "/DATA_CE"]
+    - [U2, "/CE"]
+    - [U3, "/CE"]
+    - [U4, "/CE"]
+    - [U5, "/CE"]
+    - [U6, "/CE"]
+    - [U7, "/CE"]
+    - [U8, "/CE"]
+    - [U9, "/CE"]
+
+  # ------- Data bus: slot ↔ data SRAMs (no CPLD) -------
+  # PowerPC big-endian: D0 = MSB, byte 0 of word.
+  # 8 SRAMs, each x8, sharing the same 16-bit address.
+  # U2 carries D0..D7 (MSB byte), U9 carries D56..D63 (LSB byte).
+
+  D0:  [[J1, "80"],  [U2, "DQ0"]]
+  D1:  [[J1, "78"],  [U2, "DQ1"]]
+  D2:  [[J1, "77"],  [U2, "DQ2"]]
+  D3:  [[J1, "76"],  [U2, "DQ3"]]
+  D4:  [[J1, "75"],  [U2, "DQ4"]]
+  D5:  [[J1, "74"],  [U2, "DQ5"]]
+  D6:  [[J1, "72"],  [U2, "DQ6"]]
+  D7:  [[J1, "71"],  [U2, "DQ7"]]
+
+  D8:  [[J1, "70"],  [U3, "DQ0"]]
+  D9:  [[J1, "69"],  [U3, "DQ1"]]
+  D10: [[J1, "68"],  [U3, "DQ2"]]
+  D11: [[J1, "66"],  [U3, "DQ3"]]
+  D12: [[J1, "65"],  [U3, "DQ4"]]
+  D13: [[J1, "64"],  [U3, "DQ5"]]
+  D14: [[J1, "63"],  [U3, "DQ6"]]
+  D15: [[J1, "62"],  [U3, "DQ7"]]
+
+  D16: [[J1, "20"],  [U4, "DQ0"]]
+  D17: [[J1, "18"],  [U4, "DQ1"]]
+  D18: [[J1, "17"],  [U4, "DQ2"]]
+  D19: [[J1, "16"],  [U4, "DQ3"]]
+  D20: [[J1, "15"],  [U4, "DQ4"]]
+  D21: [[J1, "14"],  [U4, "DQ5"]]
+  D22: [[J1, "12"],  [U4, "DQ6"]]
+  D23: [[J1, "11"],  [U4, "DQ7"]]
+
+  D24: [[J1, "10"],  [U5, "DQ0"]]
+  D25: [[J1, "9"],   [U5, "DQ1"]]
+  D26: [[J1, "8"],   [U5, "DQ2"]]
+  D27: [[J1, "6"],   [U5, "DQ3"]]
+  D28: [[J1, "5"],   [U5, "DQ4"]]
+  D29: [[J1, "4"],   [U5, "DQ5"]]
+  D30: [[J1, "3"],   [U5, "DQ6"]]
+  D31: [[J1, "2"],   [U5, "DQ7"]]
+
+  D32: [[J1, "160"], [U6, "DQ0"]]
+  D33: [[J1, "159"], [U6, "DQ1"]]
+  D34: [[J1, "158"], [U6, "DQ2"]]
+  D35: [[J1, "157"], [U6, "DQ3"]]
+  D36: [[J1, "155"], [U6, "DQ4"]]
+  D37: [[J1, "154"], [U6, "DQ5"]]
+  D38: [[J1, "153"], [U6, "DQ6"]]
+  D39: [[J1, "152"], [U6, "DQ7"]]
+
+  D40: [[J1, "151"], [U7, "DQ0"]]
+  D41: [[J1, "149"], [U7, "DQ1"]]
+  D42: [[J1, "148"], [U7, "DQ2"]]
+  D43: [[J1, "147"], [U7, "DQ3"]]
+  D44: [[J1, "146"], [U7, "DQ4"]]
+  D45: [[J1, "145"], [U7, "DQ5"]]
+  D46: [[J1, "143"], [U7, "DQ6"]]
+  D47: [[J1, "142"], [U7, "DQ7"]]
+
+  D48: [[J1, "99"],  [U8, "DQ0"]]
+  D49: [[J1, "98"],  [U8, "DQ1"]]
+  D50: [[J1, "97"],  [U8, "DQ2"]]
+  D51: [[J1, "95"],  [U8, "DQ3"]]
+  D52: [[J1, "94"],  [U8, "DQ4"]]
+  D53: [[J1, "93"],  [U8, "DQ5"]]
+  D54: [[J1, "92"],  [U8, "DQ6"]]
+  D55: [[J1, "91"],  [U8, "DQ7"]]
+
+  D56: [[J1, "89"],  [U9, "DQ0"]]
+  D57: [[J1, "88"],  [U9, "DQ1"]]
+  D58: [[J1, "87"],  [U9, "DQ2"]]
+  D59: [[J1, "86"],  [U9, "DQ3"]]
+  D60: [[J1, "85"],  [U9, "DQ4"]]
+  D61: [[J1, "83"],  [U9, "DQ5"]]
+  D62: [[J1, "82"],  [U9, "DQ6"]]
+  D63: [[J1, "81"],  [U9, "DQ7"]]
+
+  # ------- Bus protocol signals slot ↔ CPLD -------
+  SYS_CLK:      [[J1, "30"],  [U1, "SYS_CLK"]]
+  /HRESET:      [[J1, "26"],  [U1, "/HRESET"]]
+  /SRESET:      [[J1, "54"],  [U1, "/SRESET"]]
+  /TS:          [[J1, "28"],  [U1, "/TS"]]
+  /TA:          [[J1, "109"], [U1, "/TA"]]
+  /AACK:        [[J1, "107"], [U1, "/AACK"]]
+  /ARTRY:       [[J1, "110"]]
+  /ABB:         [[J1, "111"]]
+  /DBB:         [[J1, "131"]]
+  /TBST:        [[J1, "101"], [U1, "/TBST"]]
+  /TEA:         [[J1, "27"]]
+  /GBL:         [[J1, "52"]]
+  /CI:          [[J1, "103"]]
+  /RSRV:        [[J1, "104"]]
+  TTYPE0:       [[J1, "56"],  [U1, "TTYPE0"]]
+  TTYPE1:       [[J1, "57"]]
+  TTYPE2:       [[J1, "58"]]
+  TTYPE3:       [[J1, "59"]]
+  TTYPE4:       [[J1, "60"]]
+  TC0:          [[J1, "23"]]
+  TC1:          [[J1, "24"]]
+  TSIZ0:        [[J1, "137"]]
+  TSIZ1:        [[J1, "139"]]
+  TSIZ2:        [[J1, "140"]]
+  /CPU_BG:      [[J1, "133"]]
+  /CPU_BR:      [[J1, "134"]]
+  /MEM_INHIBIT: [[J1, "106"], [U1, "/MEM_INHIBIT"]]
+  /L2_DIS:      [[J1, "100"], [U1, "/L2_DIS"]]
+  SHD:          [[J1, "141"]]
+
+  # ------- Mode select -------
+  /WT:          # write-through: tied to GND through R_WT
+    - [J1, "51"]
+    - [R2, "1"]
+
+  L2_PRSNT:     # tied to +5V through R_PRSNT
+    - [J1, "135"]
+    - [R1, "2"]
+
+  # ------- Copyback-only signals (unused in write-through) -------
+  /L2_BR:       [[J1, "21"]]    # CPLD leaves high
+  /L2_BG:       [[J1, "22"]]
+
+
+  # ------- JTAG header to CPLD -------
+  JTAG_TDI: [[J2, "1"], [U1, "TDI"]]
+  JTAG_TDO: [[J2, "3"], [U1, "TDO"]]
+  JTAG_TMS: [[J2, "5"], [U1, "TMS"]]
+  JTAG_TCK: [[J2, "7"], [U1, "TCK"]]
+  JTAG_VCC: [[J2, "2"], [J2, "4"], "+5V"]
+  JTAG_GND: [[J2, "6"], [J2, "8"], [J2, "9"], [J2, "10"], "GND"]
+
+  # ------- Diagnostic LEDs -------
+  # Convention: KiCad LED footprint pin 1 = cathode, pin 2 = anode.
+  # PWR/3V3: anode → rail, cathode → series resistor → GND. Solid on.
+  # HIT/ACT: anode → +5V via series R, cathode → CPLD active-low pin.
+  LED_PWR_K:  [[D1, "1"], [R3, "2"]]            # +5V → D1 → R3 → GND
+  LED_3V3_K:  [[D2, "1"], [R4, "2"]]            # +3.3V → D2 → R4 → GND
+  /HIT_LED:   [[D3, "1"], [U1, "/HIT_LED"]]     # CPLD pulls low → LED on
+  /ACT_LED:   [[D4, "1"], [U1, "/ACT_LED"]]
+  LED_HIT_A:  [[D3, "2"], [R5, "1"]]            # +5V → R5 → D3 anode
+  LED_ACT_A:  [[D4, "2"], [R6, "1"]]            # +5V → R6 → D4 anode
